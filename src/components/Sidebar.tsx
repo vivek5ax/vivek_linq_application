@@ -78,6 +78,7 @@ export default function Sidebar() {
 
     return (
         <aside 
+            className="sidebar-container"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => { setIsHovered(false); setIsForceClosed(false); }}
             style={{
@@ -97,7 +98,7 @@ export default function Sidebar() {
             }}
         >
             {/* Header: Hamburger & Logo */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '48px', paddingLeft: isExpanded ? '8px' : '0', justifyContent: isExpanded ? 'flex-start' : 'center' }}>
+            <div className="sidebar-header" style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '48px', paddingLeft: isExpanded ? '8px' : '0', justifyContent: isExpanded ? 'flex-start' : 'center' }}>
                 <button 
                     onClick={() => {
                         if (isPinned) {
@@ -137,8 +138,8 @@ export default function Sidebar() {
             </div>
 
             {/* Navigation */}
-            <nav style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ 
+            <nav className="sidebar-nav" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div className="hide-on-mobile" style={{ 
                     fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: isExpanded ? 0.5 : 0, 
                     height: isExpanded ? 'auto' : 0,
                     marginBottom: isExpanded ? '8px' : 0, paddingLeft: '12px', fontWeight: 600,
@@ -163,6 +164,7 @@ export default function Sidebar() {
                         <Link 
                             key={link.href} 
                             href={link.href}
+                            className="sidebar-nav-link"
                             style={{
                                 display: 'flex',
                                 alignItems: 'center',
@@ -185,8 +187,8 @@ export default function Sidebar() {
                             }}
                             title={!isExpanded ? link.label : undefined}
                         >
-                            <span style={{ fontSize: '1.2rem', opacity: isActive ? 1 : 0.7 }}>{link.icon}</span>
-                            <span style={{ 
+                            <span className="sidebar-nav-icon" style={{ fontSize: '1.2rem', opacity: isActive ? 1 : 0.7 }}>{link.icon}</span>
+                            <span className="sidebar-nav-text" style={{ 
                                 opacity: isExpanded ? 1 : 0, 
                                 width: isExpanded ? 'auto' : 0, 
                                 overflow: 'hidden',
@@ -198,7 +200,7 @@ export default function Sidebar() {
             </nav>
 
             {/* User Profile Footer */}
-            <div style={{ marginTop: 'auto', paddingTop: '24px', borderTop: '1px solid var(--glass-border)' }}>
+            <div className="sidebar-footer" style={{ marginTop: 'auto', paddingTop: '24px', borderTop: '1px solid var(--glass-border)' }}>
                 <div style={{ 
                     display: 'flex', alignItems: 'center', gap: '14px', padding: isExpanded ? '12px' : '8px', 
                     background: 'rgba(var(--fg-rgb), 0.03)', borderRadius: '16px', border: '1px solid var(--glass-border)',

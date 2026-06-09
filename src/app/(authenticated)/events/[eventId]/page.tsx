@@ -130,10 +130,10 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
     const isAdminView = Boolean(userProfile && userProfile.clubId === event.clubId && (userProfile.role === 'club_admin' || userProfile.role === 'club_member'));
 
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
+        <div className="event-page" style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
             <Navbar />
 
-            <main style={{ maxWidth: isAdminView ? '1200px' : '900px', margin: '0 auto', padding: '0 24px', paddingTop: '40px', paddingBottom: '80px', transition: 'max-width 0.3s' }}>
+            <main className="event-main" style={{ maxWidth: isAdminView ? '1200px' : '900px', margin: '0 auto', padding: '0 24px', paddingTop: '40px', paddingBottom: '80px', transition: 'max-width 0.3s' }}>
                 
                 {/* Back Link */}
                 <button onClick={() => router.back()} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(var(--fg-rgb),0.05)', border: '1px solid rgba(var(--fg-rgb),0.1)', color: 'var(--fg)', cursor: 'pointer', marginBottom: '24px', transition: 'all 0.2s', fontSize: '1.2rem' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.1)'; e.currentTarget.style.transform = 'scale(1.05)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.05)'; e.currentTarget.style.transform = 'scale(1)'; }} title="Go Back">
@@ -141,14 +141,14 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
                 </button>
 
                 {/* Hero / Header */}
-                <div style={{ position: 'relative', borderRadius: '32px', overflow: 'hidden', marginBottom: '40px', minHeight: '300px', background: 'var(--bg-card)', border: '1px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.4)' }}>
+                <div className="event-hero-card" style={{ position: 'relative', borderRadius: '32px', overflow: 'hidden', marginBottom: '40px', minHeight: '300px', background: 'var(--bg-card)', border: '1px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.4)' }}>
                     <div style={{ position: 'absolute', inset: 0 }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={imageSrc} alt="Event Poster" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.3 }} referrerPolicy="no-referrer" />
                         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, var(--bg) 20%, transparent), linear-gradient(to top, var(--bg) 5%, transparent)' }}></div>
                     </div>
 
-                    <div style={{ position: 'absolute', bottom: '40px', left: '40px', right: '40px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+                    <div className="event-hero-details" style={{ position: 'absolute', bottom: '40px', left: '40px', right: '40px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
                         {isEditing && isAdminView ? (
                             <>
                                 <input
@@ -167,12 +167,12 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
                             </>
                         ) : (
                             <>
-                                <h1 style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '8px', maxWidth: '800px', textShadow: '0 4px 12px rgba(0,0,0,0.5)' }}>{event.title}</h1>
+                                <h1 className="mobile-text-md" style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '8px', maxWidth: '800px', textShadow: '0 4px 12px rgba(0,0,0,0.5)' }}>{event.title}</h1>
                                 {event.subject && <h2 style={{ fontSize: '1.4rem', fontWeight: '400', marginBottom: '24px', opacity: 0.8, maxWidth: '800px' }}>{event.subject}</h2>}
                             </>
                         )}
 
-                        <div style={{ display: 'flex', gap: '24px', opacity: 0.9, fontSize: '1rem', flexWrap: 'wrap' }}>
+                        <div className="event-meta-row" style={{ display: 'flex', gap: '24px', opacity: 0.9, fontSize: '1rem', flexWrap: 'wrap' }}>
                             {isEditing && isAdminView ? (
                                 <input
                                     className="input-fld"
@@ -181,10 +181,10 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
                                 />
                             ) : (
                                 <>
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(var(--fg-rgb),0.1)', padding: '8px 16px', borderRadius: '20px', backdropFilter: 'blur(10px)' }}>📍 {event.venue}</span>
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(16,185,129,0.15)', color: '#10b981', padding: '8px 16px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(16,185,129,0.3)', fontWeight: 'bold' }}>STARTS: {new Date(event.startTime).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(239,68,68,0.15)', color: '#ef4444', padding: '8px 16px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(239,68,68,0.3)', fontWeight: 'bold' }}>ENDS: {new Date(event.endTime).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(59,130,246,0.2)', color: '#93c5fd', padding: '8px 16px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(59,130,246,0.3)' }}>🎓 {event.collegeId === 'Global_College' ? 'Global Event' : event.collegeId}</span>
+                                    <span className="mobile-tag" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(var(--fg-rgb),0.1)', padding: '8px 16px', borderRadius: '20px', backdropFilter: 'blur(10px)' }}>📍 {event.venue}</span>
+                                    <span className="mobile-tag" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(16,185,129,0.15)', color: '#10b981', padding: '8px 16px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(16,185,129,0.3)', fontWeight: 'bold' }}>STARTS: {new Date(event.startTime).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                                    <span className="mobile-tag" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(239,68,68,0.15)', color: '#ef4444', padding: '8px 16px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(239,68,68,0.3)', fontWeight: 'bold' }}>ENDS: {new Date(event.endTime).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                                    <span className="mobile-tag" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(59,130,246,0.2)', color: '#93c5fd', padding: '8px 16px', borderRadius: '20px', backdropFilter: 'blur(10px)', border: '1px solid rgba(59,130,246,0.3)' }}>🎓 {event.collegeId === 'Global_College' ? 'Global Event' : event.collegeId}</span>
                                 </>
                             )}
                         </div>
@@ -192,7 +192,7 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
 
                     {/* Admin Actions in Hero */}
                     {isAdminView && (
-                        <div style={{ position: 'absolute', top: '30px', right: '30px', display: 'flex', gap: '12px' }}>
+                        <div className="event-hero-actions" style={{ position: 'absolute', top: '30px', right: '30px', display: 'flex', gap: '12px' }}>
                             {isEditing ? (
                                 <>
                                     <button onClick={handleSave} style={{ padding: '10px 24px', background: '#22c55e', color: '#000', fontWeight: 'bold', borderRadius: '12px', border: 'none', cursor: 'pointer' }}>Save</button>
@@ -208,11 +208,11 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
                 </div>
 
                 {/* Content Grid */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) 1.2fr', gap: '40px', alignItems: 'start' }}>
+                <div className="event-content-grid mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) 1.2fr', gap: '40px', alignItems: 'start' }}>
                     {/* Left Column */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
                         {/* Description */}
-                        <div style={{ background: 'rgba(var(--fg-rgb),0.02)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                        <div className="mobile-compact-card" style={{ background: 'rgba(var(--fg-rgb),0.02)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                             <h3 style={{ fontSize: '1.5rem', fontWeight: '800', marginBottom: '20px', color: 'var(--fg)' }}>About This Event</h3>
                             {isEditing && isAdminView ? (
                                 <textarea
@@ -230,7 +230,7 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
 
                         {/* Club Details Section */}
                         {club && !isAdminView && (
-                            <div style={{ background: 'rgba(var(--fg-rgb),0.02)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                            <div className="mobile-compact-card" style={{ background: 'rgba(var(--fg-rgb),0.02)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
                                     <h3 style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--fg)', margin: 0, display: 'flex', alignItems: 'center', gap: '12px' }}>
                                         <span style={{ fontSize: '1.8rem' }}>🏢</span> Organized By
@@ -284,7 +284,7 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
 
                         {/* Core Actions */}
                         {isAdminView && (
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '20px' }}>
+                            <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '20px' }}>
                                 <Link href={`/events/${event.id}/attendees`} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', padding: '24px 16px', background: 'linear-gradient(145deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05))', border: '1px solid rgba(59, 130, 246, 0.3)', color: 'var(--fg)', borderRadius: '24px', fontWeight: 'bold', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)', boxShadow: '0 4px 20px rgba(59, 130, 246, 0.1)' }} onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 30px rgba(59, 130, 246, 0.25)'; e.currentTarget.style.background = 'linear-gradient(145deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1))'; }} onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 20px rgba(59, 130, 246, 0.1)'; e.currentTarget.style.background = 'linear-gradient(145deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05))'; }}>
                                     <span style={{ fontSize: '2.5rem', filter: 'drop-shadow(0 4px 10px rgba(59, 130, 246, 0.5))' }}>👥</span>
                                     <span style={{ textAlign: 'center', fontSize: '0.95rem', letterSpacing: '0.5px' }}>Attendance</span>
@@ -331,7 +331,7 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
                     </div>
 
                     {/* Right Column */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', position: 'sticky', top: '120px' }}>
+                    <div className="mobile-static" style={{ display: 'flex', flexDirection: 'column', gap: '20px', position: 'sticky', top: '120px' }}>
                         {isAdminView ? (
                             <>
                                 {/* Stats Card */}
@@ -478,7 +478,7 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
                                 )}
                             </>
                         ) : (
-                            <div style={{ padding: '32px', background: 'rgba(var(--fg-rgb),0.02)', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)', textAlign: 'center' }}>
+                            <div className="mobile-compact-card" style={{ padding: '32px', background: 'rgba(var(--fg-rgb),0.02)', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)', textAlign: 'center' }}>
                                 {!user ? (
                                     <>
                                         <div style={{ fontSize: '3rem', marginBottom: '16px' }}>🎟️</div>
@@ -489,7 +489,7 @@ export default function EventDetailsPage({ params }: { params: Promise<{ eventId
                                         </Link>
                                     </>
                                 ) : isRegistered === null ? (
-                                    <div style={{ padding: '40px', opacity: 0.5 }}>Checking your ticket...</div>
+                                    <div className="mobile-padding" style={{ padding: '40px', opacity: 0.5 }}>Checking your ticket...</div>
                                 ) : isRegistered ? (
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                                         {showTicket ? (

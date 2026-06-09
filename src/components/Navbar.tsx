@@ -23,7 +23,7 @@ export default function Navbar() {
     if (shouldHide) return null;
 
     return (
-        <nav style={{
+        <nav className="public-navbar" style={{
             position: 'fixed',
             top: 0, left: 0, right: 0,
             zIndex: 100,
@@ -43,7 +43,7 @@ export default function Navbar() {
                 </Link>
 
                 {/* Central Nav Links */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }} className="hidden-mobile">
+                <div className="public-navbar-links" style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
                     <Link href="/events" style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--fg-muted)', transition: 'color 0.2s', textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.color = 'var(--primary)'} onMouseLeave={e => e.currentTarget.style.color = 'var(--fg-muted)'}>
                         Events
                     </Link>

@@ -122,13 +122,13 @@ export default function CreateEventPage() {
     };
 
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
+        <div className="form-page" style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
             <Navbar />
-            <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 24px', paddingTop: '40px', paddingBottom: '80px' }}>
+            <div className="form-shell" style={{ maxWidth: '800px', margin: '0 auto', padding: '0 24px', paddingTop: '40px', paddingBottom: '80px' }}>
 
-                <div style={{ background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.05)', borderRadius: '24px', padding: '40px' }}>
+                <div className="form-card mobile-compact-card" style={{ background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.05)', borderRadius: '24px', padding: '40px' }}>
 
-                    <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '10px' }}>Host New Event</h1>
+                    <h1 className="mobile-text-md" style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '10px' }}>Host New Event</h1>
                     <p style={{ opacity: 0.6, marginBottom: '40px' }}>Organization: <span style={{ color: '#3b82f6', fontWeight: 'bold' }}>{club?.name}</span></p>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -146,7 +146,7 @@ export default function CreateEventPage() {
                         </div>
 
                         {/* Scope & Venue */}
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+                        <div className="form-grid-2 mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
                             <div>
                                 <label style={labelStyle}>Scope</label>
                                 <select name="scope" className="input-fld" style={{ marginTop: '8px' }} onChange={handleChange} value={formData.scope}>
@@ -174,7 +174,7 @@ export default function CreateEventPage() {
                         </div>
 
                         {/* Date & Time */}
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                        <div className="form-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                             <div>
                                 <label style={labelStyle}>Start Date *</label>
                                 <input name="startDate" type="date" className="input-fld" style={{ marginTop: '8px' }} onChange={handleChange} value={formData.startDate} />
@@ -185,7 +185,7 @@ export default function CreateEventPage() {
                             </div>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                        <div className="form-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                             <div>
                                 <label style={labelStyle}>End Date</label>
                                 <input name="endDate" type="date" className="input-fld" style={{ marginTop: '8px' }} onChange={handleChange} value={formData.endDate} />
@@ -210,7 +210,7 @@ export default function CreateEventPage() {
                         </div>
 
                         {/* Actions */}
-                        <div style={{ display: 'flex', gap: '16px', marginTop: '20px' }}>
+                        <div className="form-actions" style={{ display: 'flex', gap: '16px', marginTop: '20px' }}>
                             <button onClick={handleSubmit} disabled={saving} style={{ padding: '14px 32px', background: '#3b82f6', color: 'var(--fg)', borderRadius: '12px', fontWeight: 'bold', border: 'none', cursor: 'pointer', flex: 1, opacity: saving ? 0.7 : 1 }}>
                                 {saving ? 'Creating Event...' : 'Publish Event'}
                             </button>

@@ -164,20 +164,20 @@ export default function InterCollegeEventDetails({ params }: { params: Promise<{
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
-            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
+            <div className="mobile-padding" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
                 
                 <button onClick={() => router.back()} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(var(--fg-rgb),0.05)', border: '1px solid rgba(var(--fg-rgb),0.1)', color: 'var(--fg)', cursor: 'pointer', marginBottom: '24px', transition: 'all 0.2s', fontSize: '1.2rem' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.1)'; e.currentTarget.style.transform = 'scale(1.05)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.05)'; e.currentTarget.style.transform = 'scale(1)'; }} title="Go Back">
                     ←
                 </button>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '40px', alignItems: 'start' }}>
+                <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '40px', alignItems: 'start' }}>
                     
                     {/* Main Content */}
                     <div>
                         <div style={{ display: 'inline-block', padding: '6px 12px', background: 'rgba(var(--fg-rgb),0.1)', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '16px', letterSpacing: '1px' }}>
                             GLOBAL EVENT
                         </div>
-                        <h1 style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '8px' }}>{event.title}</h1>
+                        <h1 className="mobile-text-md" style={{ fontSize: '3rem', fontWeight: '900', marginBottom: '8px' }}>{event.title}</h1>
                         {event.subject && <h2 style={{ fontSize: '1.4rem', fontWeight: '400', marginBottom: '16px', opacity: 0.8 }}>{event.subject}</h2>}
                         <p style={{ fontSize: '1.1rem', opacity: 0.7, lineHeight: '1.6', marginBottom: '32px' }}>
                             {event.description}

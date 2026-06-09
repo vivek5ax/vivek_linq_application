@@ -48,7 +48,7 @@ export default function LoginPage() {
                 filter: 'blur(100px)', borderRadius: '50%', zIndex: -1
             }} />
 
-            <div className="glass-panel auth-card">
+            <div className="glass-panel auth-card mobile-padding">
                 <div style={{ marginBottom: '1.5rem' }}>
                     <h1 style={{ fontSize: '1.8rem', marginBottom: '0.5rem' }}>Welcome Back</h1>
                     <p style={{ opacity: 0.6 }}>Sign in to manage your college events</p>
@@ -71,7 +71,7 @@ export default function LoginPage() {
 
                 <div style={{ position: 'relative', margin: '1.5rem 0', opacity: 0.5 }}>
                     <hr style={{ borderColor: 'var(--glass-border)' }} />
-                    <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', background: '#18181b', padding: '0 10px', fontSize: '0.8rem' }}>OR CONTINUE WITH</span>
+                    <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', background: 'var(--bg-card)', padding: '0 10px', fontSize: '0.8rem' }}>OR CONTINUE WITH</span>
                 </div>
 
                 {error && <div style={{ color: '#f87171', fontSize: '0.9rem', marginBottom: '1rem', background: 'rgba(248,113,113,0.1)', padding: '0.5rem', borderRadius: '8px' }}>{error}</div>}

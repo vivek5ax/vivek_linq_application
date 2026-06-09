@@ -60,7 +60,7 @@ export default function CollegeAdminClubDetails({ params }: { params: Promise<{ 
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
-            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
+            <div className="mobile-padding" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
                 
                 {/* Back button */}
                 <button onClick={() => router.back()} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(var(--fg-rgb),0.05)', border: '1px solid rgba(var(--fg-rgb),0.1)', color: 'var(--fg)', cursor: 'pointer', marginBottom: '24px', transition: 'all 0.2s', fontSize: '1.2rem' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.1)'; e.currentTarget.style.transform = 'scale(1.05)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.05)'; e.currentTarget.style.transform = 'scale(1)'; }} title="Go Back">
@@ -73,7 +73,7 @@ export default function CollegeAdminClubDetails({ params }: { params: Promise<{ 
                         {club.logoURL ? <img src={club.logoURL} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>🏫</div>}
                     </div>
                     <div>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '8px' }}>{club.name}</h1>
+                        <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '8px' }}>{club.name}</h1>
                         <p style={{ opacity: 0.6, fontSize: '1.1rem' }}>{club.description || 'No description provided.'}</p>
                     </div>
                 </div>
@@ -111,11 +111,11 @@ export default function CollegeAdminClubDetails({ params }: { params: Promise<{ 
                     const displayedEvents = events.filter(e => showEnded ? e.eventStatus === 'COMPLETED' : e.eventStatus !== 'COMPLETED');
                     
                     return displayedEvents.length === 0 ? (
-                        <div style={{ padding: '40px', textAlign: 'center', border: '2px dashed var(--border)', borderRadius: '20px', opacity: 0.6 }}>
+                        <div className="mobile-padding" style={{ padding: '40px', textAlign: 'center', border: '2px dashed var(--border)', borderRadius: '20px', opacity: 0.6 }}>
                             {showEnded ? 'No completed events yet.' : 'This club has no active events right now.'}
                         </div>
                     ) : (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+                        <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
                             {displayedEvents.map(event => (
                             <Link key={event.id} href={`/dashboard/college-admin/events/${event.id}`} style={{ display: 'block', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '20px', overflow: 'hidden', transition: 'transform 0.2s', cursor: 'pointer' }}>
                                 <div style={{ padding: '24px' }}>

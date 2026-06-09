@@ -67,18 +67,18 @@ export default function InterCollegeDashboard() {
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
-            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
+            <div className="mobile-padding" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
                 
-                <div style={{ marginBottom: '40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div className="inter-college-toolbar" style={{ marginBottom: '40px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: '900', marginBottom: '8px', background: 'linear-gradient(to right, #60a5fa, #c084fc)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                        <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: '900', marginBottom: '8px', background: 'linear-gradient(to right, #60a5fa, #c084fc)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                             Inter-College Ecosystem
                         </h1>
                         <p style={{ opacity: 0.6, fontSize: '1.1rem' }}>Discover global events hosted by clubs from other institutions.</p>
                     </div>
 
                     {/* Toggle Slider */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', background: 'rgba(var(--fg-rgb),0.03)', padding: '8px 16px', borderRadius: '20px', border: '1px solid rgba(var(--fg-rgb),0.08)' }}>
+                    <div className="inter-college-toggle" style={{ display: 'flex', alignItems: 'center', gap: '16px', background: 'rgba(var(--fg-rgb),0.03)', padding: '8px 16px', borderRadius: '20px', border: '1px solid rgba(var(--fg-rgb),0.08)' }}>
                         <span style={{ fontSize: '0.9rem', fontWeight: !showEnded ? 'bold' : 'normal', opacity: !showEnded ? 1 : 0.5, color: !showEnded ? '#60a5fa' : 'var(--fg)', transition: 'all 0.2s' }}>Active</span>
                         
                         <button 
@@ -116,7 +116,7 @@ export default function InterCollegeDashboard() {
                     }
 
                     return (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '32px' }}>
+                        <div className="inter-college-grid mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '32px' }}>
                             {displayedEvents.map(event => {
                             const club = clubs[event.clubId];
                             const clubName = club?.name || 'Unknown Club';

@@ -1,5 +1,6 @@
 import Sidebar from '@/components/Sidebar';
 import ClubApprovalGate from '@/components/ClubApprovalGate';
+import MobileHeader from '@/components/MobileHeader';
 
 export default function AuthenticatedLayout({
     children,
@@ -7,9 +8,10 @@ export default function AuthenticatedLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--bg)' }}>
+        <div className="app-layout" style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--bg)' }}>
+            <MobileHeader />
             <Sidebar />
-            <main style={{ flex: 1, height: '100vh', overflowY: 'auto' }}>
+            <main className="app-main" style={{ flex: 1, position: 'relative' }}>
                 {children}
             </main>
             <ClubApprovalGate />

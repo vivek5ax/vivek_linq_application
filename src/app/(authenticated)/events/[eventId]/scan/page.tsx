@@ -193,17 +193,17 @@ export default function ScanPage() {
     };
 
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: '#000', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
+        <div className="scan-page" style={{ minHeight: '100vh', backgroundColor: '#000', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
             <Navbar />
-            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 0' }}>
+            <div className="scan-shell" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 0' }}>
                 {/* Back button */}
                 <button onClick={() => router.back()} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(var(--fg-rgb),0.05)', border: '1px solid rgba(var(--fg-rgb),0.1)', color: 'var(--fg)', cursor: 'pointer', marginBottom: '24px', transition: 'all 0.2s', fontSize: '1.2rem' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.1)'; e.currentTarget.style.transform = 'scale(1.05)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.05)'; e.currentTarget.style.transform = 'scale(1)'; }} title="Go Back">
                     ←
                 </button>
             </div>
             
-            <div style={{ padding: '0 20px 40px', maxWidth: '600px', margin: '0 auto' }}>
-                <h1 style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '20px', textAlign: 'center' }}>Attendance Scanner</h1>
+            <div className="scan-content" style={{ padding: '0 20px 40px', maxWidth: '600px', margin: '0 auto' }}>
+                <h1 className="scan-title" style={{ fontSize: '1.8rem', fontWeight: 'bold', marginBottom: '20px', textAlign: 'center' }}>Attendance Scanner</h1>
 
                 {/* Status Banner */}
                 {message && !scannedStudent && (
@@ -220,7 +220,7 @@ export default function ScanPage() {
                 )}
 
                 {/* Scanner View */}
-                <div style={{
+                <div className="scan-box" style={{
                     borderRadius: '24px',
                     overflow: 'hidden',
                     border: '2px solid rgba(var(--fg-rgb),0.1)',
@@ -237,15 +237,15 @@ export default function ScanPage() {
                     )}
                     {scanning && (
                         <>
-                            <div style={{ position: 'absolute', inset: 0, border: '50px solid rgba(0,0,0,0.5)', pointerEvents: 'none' }}></div>
-                            <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '200px', height: '200px', border: '2px solid #3b82f6', borderRadius: '12px', boxShadow: '0 0 20px rgba(59, 130, 246, 0.5)' }}></div>
+                            <div className="scan-mask" style={{ position: 'absolute', inset: 0, border: '50px solid rgba(0,0,0,0.5)', pointerEvents: 'none' }}></div>
+                            <div className="scan-frame" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '200px', height: '200px', border: '2px solid #3b82f6', borderRadius: '12px', boxShadow: '0 0 20px rgba(59, 130, 246, 0.5)' }}></div>
                         </>
                     )}
                     
                     {/* Confirmation Modal Overlay inside the scanner box */}
                     {!scanning && scannedStudent && (
-                        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', backdropFilter: 'blur(8px)' }}>
-                            <div style={{ width: '100%', background: '#18181b', borderRadius: '20px', padding: '24px', border: '1px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
+                        <div className="scan-modal" style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', backdropFilter: 'blur(8px)' }}>
+                            <div className="scan-modal-card" style={{ width: '100%', background: '#18181b', borderRadius: '20px', padding: '24px', border: '1px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
                                 <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: '#93c5fd', fontWeight: 800, marginBottom: '8px' }}>Student Details</div>
                                 <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '4px' }}>{scannedStudent.name}</h2>
                                 <p style={{ opacity: 0.7, marginBottom: '16px', fontSize: '0.9rem' }}>{scannedStudent.email}</p>

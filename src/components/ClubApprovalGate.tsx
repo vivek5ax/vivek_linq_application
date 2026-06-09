@@ -236,7 +236,7 @@ export default function ClubApprovalGate() {
                             <p style={{ opacity: 0.82, maxWidth: '640px', lineHeight: 1.6, fontSize: '0.95rem' }}>{gateCopy.message}</p>
                         </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', padding: '20px 28px 28px' }}>
+                <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', padding: '20px 28px 28px' }}>
                     <div style={{ padding: '20px', borderRadius: '18px', border: '1px solid rgba(var(--fg-rgb),0.08)', background: 'linear-gradient(180deg, rgba(59,130,246,0.10), rgba(var(--fg-rgb),0.03))' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
                             <div style={{ width: '54px', height: '54px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(59,130,246,0.18)', fontSize: '1.5rem' }}>🏫</div>

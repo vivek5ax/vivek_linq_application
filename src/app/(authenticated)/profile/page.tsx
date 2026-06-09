@@ -118,21 +118,21 @@ export default function ProfilePage() {
     const isStudent = profile.role === 'student';
 
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
+        <div className="profile-page" style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
             <Navbar />
 
-            <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', paddingTop: '100px', paddingBottom: '80px' }}>
+            <main className="profile-main" style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', paddingTop: '100px', paddingBottom: '80px' }}>
                 
                 {/* Hero Header */}
                 <div style={{ position: 'relative', borderRadius: '32px', background: 'var(--bg-card)', border: '1px solid rgba(var(--fg-rgb),0.1)', overflow: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,0.4)', marginBottom: '40px' }}>
                     {/* Gradient Banner */}
-                    <div style={{ height: '200px', background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)', opacity: 0.8, position: 'relative' }}>
+                    <div className="profile-banner" style={{ height: '200px', background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)', opacity: 0.8, position: 'relative' }}>
                         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(var(--fg-rgb),0.1) 0%, transparent 50%)' }}></div>
                     </div>
 
-                    <div style={{ padding: '0 40px 40px 40px', position: 'relative' }}>
+                    <div className="profile-info-padding" style={{ padding: '0 40px 40px 40px', position: 'relative' }}>
                         {/* Avatar */}
-                        <div style={{ 
+                        <div className="profile-avatar-container" style={{
                             position: 'absolute', top: '-60px', left: '40px', 
                             width: '120px', height: '120px', borderRadius: '50%', 
                             background: 'var(--bg)', border: '4px solid var(--bg-card)', 
@@ -148,7 +148,7 @@ export default function ProfilePage() {
                         </div>
 
                         {/* Top Info & Actions */}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginLeft: '140px', paddingTop: '20px' }}>
+                        <div className="profile-header-info" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginLeft: '140px', paddingTop: '20px' }}>
                             <div>
                                 <h1 style={{ fontSize: '2.2rem', fontWeight: '900', margin: 0, textShadow: '0 2px 10px rgba(0,0,0,0.2)' }}>{profile.displayName}</h1>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '12px', flexWrap: 'wrap' }}>
@@ -175,7 +175,7 @@ export default function ProfilePage() {
 
                 {/* Content Area */}
                 {isEditing ? (
-                    <div style={{ background: 'var(--bg-card)', borderRadius: '24px', padding: '40px', border: '1px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
+                    <div className="mobile-compact-card" style={{ background: 'var(--bg-card)', borderRadius: '24px', padding: '40px', border: '1px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
                         <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '24px', borderBottom: '1px solid rgba(var(--fg-rgb),0.1)', paddingBottom: '16px' }}>Edit Profile</h2>
                         
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -190,7 +190,7 @@ export default function ProfilePage() {
                                 />
                             </div>
                             
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+                            <div className="profile-edit-grid mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600', color: 'rgba(var(--fg-rgb),0.7)' }}>Phone Number</label>
                                     <input
@@ -248,7 +248,7 @@ export default function ProfilePage() {
                                         </span>
                                     ))}
                                 </div>
-                                <div style={{ display: 'flex', gap: '12px' }}>
+                                <div className="profile-edit-actions" style={{ display: 'flex', gap: '12px' }}>
                                     <input
                                         className="input-fld"
                                         style={{ background: 'var(--input-bg)', border: '1px solid rgba(var(--fg-rgb),0.1)', color: 'var(--fg)', padding: '12px 16px', borderRadius: '12px', flex: 1 }}
@@ -268,12 +268,12 @@ export default function ProfilePage() {
                         </div>
                     </div>
                 ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.8fr) 1fr', gap: '32px', alignItems: 'start' }}>
+                    <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.8fr) 1fr', gap: '32px', alignItems: 'start' }}>
                         
                         {/* Left Column */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
                             {/* About Section */}
-                            <div style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                            <div className="mobile-compact-card" style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                                 <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', marginBottom: '16px', color: 'var(--fg)', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                     <span>📝</span> About
                                 </h3>
@@ -283,7 +283,7 @@ export default function ProfilePage() {
                             </div>
 
                             {profile.role === 'student' && (
-                                <div style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                                <div className="mobile-compact-card" style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                                     <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', marginBottom: '24px', color: 'var(--fg)', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                         <span>🏆</span> Events Attended ({attendedEvents.length})
                                     </h3>
@@ -311,7 +311,7 @@ export default function ProfilePage() {
                             )}
 
                             {profile.role === 'college_admin' && (
-                                <div style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                                <div className="mobile-compact-card" style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                                     <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', marginBottom: '24px', color: 'var(--fg)', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                         <span>🏛️</span> Clubs Created ({(profile.createdClubs || []).length})
                                     </h3>
@@ -335,7 +335,7 @@ export default function ProfilePage() {
                             )}
 
                             {(profile.role === 'club_admin' || profile.role === 'club_member') && (
-                                <div style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                                <div className="mobile-compact-card" style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                                     <h3 style={{ fontSize: '1.3rem', fontWeight: 'bold', marginBottom: '24px', color: 'var(--fg)', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                         <span>📅</span> Events Conducted ({clubEvents.length})
                                     </h3>
@@ -362,7 +362,7 @@ export default function ProfilePage() {
                         {/* Right Column */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', position: 'sticky', top: '100px' }}>
                             {/* Contact Info */}
-                            <div style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                            <div className="mobile-compact-card" style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                                 <h3 style={{ fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '24px', color: 'var(--fg)' }}>Contact Details</h3>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -403,7 +403,7 @@ export default function ProfilePage() {
                             </div>
 
                             {/* Interests */}
-                            <div style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                            <div className="mobile-compact-card" style={{ background: 'var(--bg-card)', padding: '32px', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                                 <h3 style={{ fontSize: '1.2rem', fontWeight: 'bold', marginBottom: '20px', color: 'var(--fg)' }}>Interests & Skills</h3>
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
                                     {profile.interests && profile.interests.length > 0 ? profile.interests.map(tag => (

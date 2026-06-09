@@ -137,7 +137,7 @@ export default function CollegeAdminEventAnalytics({ params }: { params: Promise
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
-            <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
+            <div className="mobile-padding" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
                 
                 <button onClick={() => router.back()} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', borderRadius: '50%', background: 'rgba(var(--fg-rgb),0.05)', border: '1px solid rgba(var(--fg-rgb),0.1)', color: 'var(--fg)', cursor: 'pointer', marginBottom: '24px', transition: 'all 0.2s', fontSize: '1.2rem' }} onMouseEnter={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.1)'; e.currentTarget.style.transform = 'scale(1.05)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.05)'; e.currentTarget.style.transform = 'scale(1)'; }} title="Go Back">
                     ←
@@ -148,7 +148,7 @@ export default function CollegeAdminEventAnalytics({ params }: { params: Promise
                         <div style={{ display: 'inline-block', padding: '6px 12px', background: 'rgba(var(--fg-rgb),0.1)', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '12px', letterSpacing: '1px' }}>
                             {event.eventStatus}
                         </div>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: '900', marginBottom: '8px' }}>{event.title} Analytics</h1>
+                        <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: '900', marginBottom: '8px' }}>{event.title} Analytics</h1>
                         <p style={{ opacity: 0.6 }}>{new Date(event.startTime).toLocaleDateString()} • {event.venue}</p>
                     </div>
                     {event.attendeesExported && (
@@ -162,7 +162,7 @@ export default function CollegeAdminEventAnalytics({ params }: { params: Promise
                 </div>
 
                 {/* Charts Grid */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '40px' }}>
+                <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '40px' }}>
                     
                     {/* Attendance Composition Pie Chart */}
                     <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '24px', padding: '32px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
@@ -241,7 +241,7 @@ export default function CollegeAdminEventAnalytics({ params }: { params: Promise
                     {registrations.length === 0 ? (
                         <div style={{ padding: '32px', textAlign: 'center', opacity: 0.6 }}>No attendees registered.</div>
                     ) : (
-                        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+                        <table className="responsive-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                             <thead style={{ background: 'rgba(var(--fg-rgb),0.05)', borderBottom: '1px solid var(--border)' }}>
                                 <tr>
                                     <th style={{ padding: '16px 20px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', opacity: 0.7, fontWeight: '600' }}>Roll Number</th>
@@ -254,11 +254,11 @@ export default function CollegeAdminEventAnalytics({ params }: { params: Promise
                             <tbody>
                                 {registrations.sort((a, b) => Number(b.attended) - Number(a.attended)).map((reg, idx) => (
                                     <tr key={reg.id} style={{ borderBottom: '1px solid rgba(var(--fg-rgb),0.05)', background: 'rgba(var(--fg-rgb),0.01)' }}>
-                                <td style={{ padding: '20px', fontWeight: '500' }}>{reg.userRollNumber || 'N/A'}</td>
-                                <td style={{ padding: '20px', fontWeight: 'bold' }}>{reg.userName}</td>
-                                        <td style={{ padding: '16px', opacity: 0.8 }}>{reg.userEmail}</td>
-                                        <td style={{ padding: '16px', opacity: 0.8 }}>{reg.userCollegeId === 'Global_College' ? 'CMRIT' : (reg.userCollegeId || 'Unknown')}</td>
-                                        <td style={{ padding: '16px' }}>
+                                        <td data-label="Roll Number" style={{ padding: '20px', fontWeight: '500' }}>{reg.userRollNumber || 'N/A'}</td>
+                                        <td data-label="Name" style={{ padding: '20px', fontWeight: 'bold' }}>{reg.userName}</td>
+                                        <td data-label="Email" style={{ padding: '16px', opacity: 0.8 }}>{reg.userEmail}</td>
+                                        <td data-label="College" style={{ padding: '16px', opacity: 0.8 }}>{reg.userCollegeId === 'Global_College' ? 'CMRIT' : (reg.userCollegeId || 'Unknown')}</td>
+                                        <td data-label="Status" style={{ padding: '16px' }}>
                                             {reg.attended ? (
                                                 <span style={{ padding: '4px 8px', borderRadius: '4px', background: 'rgba(16,185,129,0.1)', color: '#10b981', fontSize: '0.8rem', fontWeight: 'bold' }}>Attended</span>
                                             ) : event?.eventStatus === 'COMPLETED' ? (

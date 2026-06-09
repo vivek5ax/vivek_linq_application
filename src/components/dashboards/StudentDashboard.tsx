@@ -174,13 +174,13 @@ export function StudentDashboard() {
     );
 
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
-            <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
+        <div className="student-dashboard-page" style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
+            <main className="mobile-padding student-dashboard-main" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
 
                 {/* Header */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '60px', alignItems: 'flex-start' }}>
+                <div className="student-dashboard-header" style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '60px', alignItems: 'flex-start' }}>
                     <div>
-                        <h1 style={{ fontSize: '3rem', fontWeight: '800', lineHeight: '1.1', marginBottom: '10px', background: 'linear-gradient(to right, #3b82f6, #9333ea)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                        <h1 className="mobile-text-md" style={{ fontSize: '3rem', fontWeight: '800', lineHeight: '1.1', marginBottom: '10px', background: 'linear-gradient(to right, #3b82f6, #9333ea)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                             Discover Events
                         </h1>
                         <p style={{ opacity: 0.6, fontSize: '1.1rem', maxWidth: '600px' }}>
@@ -189,7 +189,7 @@ export function StudentDashboard() {
                     </div>
 
                     {/* Filters */}
-                    <div style={{ display: 'flex', gap: '8px', background: 'rgba(var(--fg-rgb),0.05)', padding: '6px', borderRadius: '16px', border: '1px solid rgba(var(--fg-rgb),0.1)' }}>
+                    <div className="mobile-scroll-x student-filter-row" style={{ display: 'flex', gap: '8px', background: 'rgba(var(--fg-rgb),0.05)', padding: '6px', borderRadius: '16px', border: '1px solid rgba(var(--fg-rgb),0.1)' }}>
                         {[
                             { id: 'ALL', label: 'All Events' },
                             { id: 'GLOBAL', label: 'Global' },
@@ -218,7 +218,7 @@ export function StudentDashboard() {
                 </div>
 
                 {/* Grid */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '30px' }}>
+                <div className="mobile-grid-1 student-card-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '30px' }}>
                     {filteredEvents.map(event => {
                         const isRegistered = myRegistrations.has(event.id);
                         const isAttended = myCertificates.has(event.id);
@@ -230,6 +230,7 @@ export function StudentDashboard() {
 
                         return (
                             <div key={event.id} 
+                                className="student-event-card"
                                 onClick={() => router.push(`/events/${event.id}`)}
                                 style={{
                                 background: 'var(--bg-card)',
@@ -267,7 +268,7 @@ export function StudentDashboard() {
                                 <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
 
                                     {/* Club & College Info */}
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                                    <div className="student-card-meta" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                                         <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                             {clubName}
                                         </span>
@@ -280,7 +281,7 @@ export function StudentDashboard() {
                                         {event.title}
                                     </h3>
 
-                                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '0.8rem', marginBottom: '16px' }}>
+                                    <div className="student-card-dates" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '0.8rem', marginBottom: '16px' }}>
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', background: 'rgba(var(--fg-rgb),0.03)', padding: '10px', borderRadius: '10px', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                                             <span style={{ color: '#10b981', fontWeight: 'bold', fontSize: '0.7rem', textTransform: 'uppercase' }}>Starts</span>
                                             <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>{new Date(event.startTime).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
@@ -293,7 +294,7 @@ export function StudentDashboard() {
                                         </div>
                                     </div>
 
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', opacity: 0.7, marginBottom: '16px' }}>
+                                    <div className="student-card-location" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', opacity: 0.7, marginBottom: '16px' }}>
                                         <span>📍</span>
                                         <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{event.venue}</span>
                                     </div>
@@ -302,7 +303,7 @@ export function StudentDashboard() {
                                         {event.subject || event.description}
                                     </p>
 
-                                    <div style={{ marginTop: 'auto' }}>
+                                    <div className="student-event-card-actions" style={{ marginTop: 'auto' }}>
                                         {isRegistered ? (
                                             <div style={{ display: 'flex', gap: '10px' }}>
                                                 {isAttended ? (

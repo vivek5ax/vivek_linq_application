@@ -152,7 +152,7 @@ export default function UpdatesPage() {
         return (
             <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg)', color: 'var(--fg)', padding: '20px' }}>
                 <div style={{ fontSize: '4rem', marginBottom: '20px' }}>🔒</div>
-                <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '10px' }}>Access Denied</h1>
+                <h1 className="mobile-text-md" style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '10px' }}>Access Denied</h1>
                 <p style={{ opacity: 0.7, marginBottom: '20px' }}>Only registered students and admins can view event updates.</p>
                 <Link href={`/events/${eventId}`} style={{ padding: '12px 24px', background: '#3b82f6', color: 'var(--fg)', borderRadius: '12px', fontWeight: 'bold', textDecoration: 'none' }}>
                     Return to Event

@@ -67,10 +67,10 @@ export function HomeCollegeAdminOverview() {
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
-            <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
+            <main className="mobile-padding" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
                 
                 <div style={{ marginBottom: '40px' }}>
-                    <h1 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '10px' }}>Welcome Home, College Admin</h1>
+                    <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '10px' }}>Welcome Home, College Admin</h1>
                     <p style={{ opacity: 0.6, fontSize: '1.1rem' }}>Here is the active metadata across your institution.</p>
                 </div>
 
@@ -81,7 +81,7 @@ export function HomeCollegeAdminOverview() {
                     </h2>
                     
                     {pendingClubs.length > 0 ? (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
+                        <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
                             {pendingClubs.map(club => (
                                 <div key={club.id} style={{ padding: '24px', background: 'rgba(245,158,11,0.05)', borderRadius: '20px', border: '1px solid rgba(245,158,11,0.2)', display: 'flex', flexDirection: 'column' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
@@ -136,7 +136,7 @@ export function HomeCollegeAdminOverview() {
                                     </div>
 
                                     {activeEvents.length > 0 && (
-                                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px', marginTop: '16px', paddingTop: '16px', borderTop: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                                        <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px', marginTop: '16px', paddingTop: '16px', borderTop: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                                             {activeEvents.map(event => (
                                                 <div key={event.id} onClick={() => router.push(`/dashboard/college-admin/clubs/${club.id}`)} style={{ padding: '16px', background: 'rgba(var(--fg-rgb),0.03)', borderRadius: '16px', border: '1px solid rgba(var(--fg-rgb),0.05)', cursor: 'pointer', transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.06)'} onMouseLeave={e => e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.03)'}>
                                                     <div style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#3b82f6', marginBottom: '6px' }}>{event.eventStatus}</div>

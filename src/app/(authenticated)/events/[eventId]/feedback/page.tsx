@@ -120,7 +120,7 @@ export default function FeedbackPage() {
             
             <main style={{ maxWidth: '800px', margin: '0 auto', padding: '0 24px 80px' }}>
 
-                <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '8px' }}>
+                <h1 className="mobile-text-md" style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '8px' }}>
                     Feedback: <span style={{ color: '#3b82f6' }}>{event.title}</span>
                 </h1>
                 <p style={{ opacity: 0.6, marginBottom: '40px' }}>
@@ -131,7 +131,7 @@ export default function FeedbackPage() {
                     // ADMIN VIEW
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                         {feedbacks.length === 0 ? (
-                            <div style={{ padding: '40px', textAlign: 'center', opacity: 0.5, border: '1px dashed #333', borderRadius: '12px' }}>
+                            <div className="mobile-padding" style={{ padding: '40px', textAlign: 'center', opacity: 0.5, border: '1px dashed #333', borderRadius: '12px' }}>
                                 No feedback yet.
                             </div>
                         ) : (
@@ -160,7 +160,7 @@ export default function FeedbackPage() {
                     </div>
                 ) : (
                     // STUDENT VIEW
-                    <div style={{
+                    <div className="mobile-compact-card" style={{
                         background: 'var(--bg-card)',
                         padding: '32px',
                         borderRadius: '24px',
@@ -176,7 +176,7 @@ export default function FeedbackPage() {
                                         style={{
                                             background: 'transparent',
                                             border: 'none',
-                                            fontSize: '3rem',
+                                            fontSize: '2.2rem',
                                             color: star <= rating ? '#eab308' : 'var(--border)',
                                             cursor: submitted ? 'default' : 'pointer',
                                             transition: 'transform 0.1s'

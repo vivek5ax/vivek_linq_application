@@ -114,7 +114,7 @@ export default function AttendeeListPage({ params }: { params: Promise<{ eventId
     if (loading) return <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Loading...</div>;
 
     return (
-        <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
+        <div className="attendees-page" style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
             <Navbar />
             <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 0' }}>
                 {/* Back button */}
@@ -123,11 +123,11 @@ export default function AttendeeListPage({ params }: { params: Promise<{ eventId
                 </button>
             </div>
             
-            <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', paddingBottom: '80px' }}>
+            <main className="attendees-main" style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', paddingBottom: '80px' }}>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '30px' }}>
+                <div className="attendees-toolbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '30px' }}>
                     <div>
-                        <h1 style={{ fontSize: '2rem', fontWeight: 'bold' }}>All Attendees</h1>
+                        <h1 className="mobile-text-md" style={{ fontSize: '2rem', fontWeight: 'bold' }}>All Attendees</h1>
                     </div>
 
                     {userRole !== 'club_member' && (
@@ -140,8 +140,8 @@ export default function AttendeeListPage({ params }: { params: Promise<{ eventId
                     )}
                 </div>
 
-                <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(var(--fg-rgb),0.1)', borderRadius: '24px', overflow: 'hidden' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+                <div className="attendees-table-shell" style={{ background: 'var(--bg-card)', border: '1px solid rgba(var(--fg-rgb),0.1)', borderRadius: '24px', overflow: 'hidden' }}>
+                    <table className="responsive-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                         <thead>
                             <tr style={{ borderBottom: '1px solid rgba(var(--fg-rgb),0.1)', background: 'rgba(var(--fg-rgb),0.02)' }}>
                                 <th style={{ padding: '16px 20px', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', opacity: 0.7, fontWeight: '600' }}>Roll Number</th>
@@ -155,12 +155,12 @@ export default function AttendeeListPage({ params }: { params: Promise<{ eventId
                         <tbody>
                             {attendees.map((a, i) => (
                                 <tr key={i} style={{ borderBottom: '1px solid rgba(var(--fg-rgb),0.05)' }}>
-                                    <td style={{ padding: '20px', fontWeight: '500' }}>{a.userRollNumber || 'N/A'}</td>
-                                    <td style={{ padding: '20px', fontWeight: 'bold' }}>{a.userName}</td>
-                                    <td style={{ padding: '20px', opacity: 0.7, fontFamily: 'monospace' }}>{a.userEmail}</td>
-                                    <td style={{ padding: '20px', opacity: 0.7 }}>{a.userCollegeId === 'Global_College' ? 'CMRIT' : (a.userCollegeId || 'Unknown')}</td>
-                                    <td style={{ padding: '20px', opacity: 0.5, fontSize: '0.9rem' }}>{new Date(a.registeredAt).toLocaleString()}</td>
-                                    <td style={{ padding: '20px' }}>
+                                    <td data-label="Roll Number" style={{ padding: '20px', fontWeight: '500' }}>{a.userRollNumber || 'N/A'}</td>
+                                    <td data-label="Name" style={{ padding: '20px', fontWeight: 'bold' }}>{a.userName}</td>
+                                    <td data-label="Email" style={{ padding: '20px', opacity: 0.7, fontFamily: 'monospace' }}>{a.userEmail}</td>
+                                    <td data-label="College" style={{ padding: '20px', opacity: 0.7 }}>{a.userCollegeId === 'Global_College' ? 'CMRIT' : (a.userCollegeId || 'Unknown')}</td>
+                                    <td data-label="Registered At" style={{ padding: '20px', opacity: 0.5, fontSize: '0.9rem' }}>{new Date(a.registeredAt).toLocaleString()}</td>
+                                    <td data-label="Status" style={{ padding: '20px' }}>
                                         {a.attended ? (
                                             <span style={{ padding: '4px 10px', borderRadius: '6px', background: 'rgba(34, 197, 94, 0.2)', color: '#4ade80', fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase' }}>
                                                 Attended
@@ -180,7 +180,7 @@ export default function AttendeeListPage({ params }: { params: Promise<{ eventId
                         </tbody>
                     </table>
                     {attendees.length === 0 && (
-                        <div style={{ padding: '40px', textAlign: 'center', opacity: 0.5 }}>No attendees yet.</div>
+                        <div className="mobile-padding" style={{ padding: '40px', textAlign: 'center', opacity: 0.5 }}>No attendees yet.</div>
                     )}
                 </div>
             </main>

@@ -290,7 +290,7 @@ export default function AnalyticsPage({ params }: { params: Promise<{ eventId: s
                 {/* Header */}
                 <div style={{ marginBottom: '40px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: '800', lineHeight: '1.2' }}>
+                        <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: '800', lineHeight: '1.2' }}>
                             Analytics: <span style={{ color: '#3b82f6' }}>{event.title}</span>
                         </h1>
                         <p style={{ opacity: 0.6 }}>Insights and performance metrics for your event.</p>
@@ -306,7 +306,7 @@ export default function AnalyticsPage({ params }: { params: Promise<{ eventId: s
                 </div>
 
                 {/* KPI Cards */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px', marginBottom: '40px' }}>
+                <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px', marginBottom: '40px' }}>
                     <MetricCard title="Total Registrations" value={totalRegistrations} icon="📝" />
                     <MetricCard title="Actual Attendees" value={attendedCount} icon="👥" color="#10b981" />
                     <MetricCard title="Conversion Rate" value={`${conversionRate}%`} icon="📈" color="#eab308" />
@@ -340,7 +340,7 @@ export default function AnalyticsPage({ params }: { params: Promise<{ eventId: s
                     </ChartCard>
 
                     {/* Row 2: Demographics and Attendance */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '30px' }}>
+                    <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '30px' }}>
                         {/* Demographics */}
                         <ChartCard 
                             title="Demographics"

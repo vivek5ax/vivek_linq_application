@@ -71,10 +71,10 @@ export function HomeStudentOverview() {
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
-            <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
+            <main className="mobile-padding" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
                 
                 <div style={{ marginBottom: '40px' }}>
-                    <h1 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '10px' }}>Welcome Back, {user?.displayName || 'Student'}</h1>
+                    <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '10px' }}>Welcome Back, {user?.displayName || 'Student'}</h1>
                     <p style={{ opacity: 0.6, fontSize: '1.1rem' }}>Here is your immediate event schedule.</p>
                 </div>
 
@@ -86,7 +86,7 @@ export function HomeStudentOverview() {
                         </h2>
                         <style>{`@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }`}</style>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>
+                        <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>
                             {liveEvents.map(event => (
                                 <div key={event.id} onClick={() => router.push(`/tickets/${event.id}`)} style={{ padding: '24px', background: 'linear-gradient(135deg, rgba(16,185,129,0.1), rgba(17,24,39,1))', borderRadius: '20px', border: '1px solid rgba(16,185,129,0.3)', cursor: 'pointer', transition: 'transform 0.2s', position: 'relative', overflow: 'hidden' }} onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-4px)'} onMouseLeave={e => e.currentTarget.style.transform = 'none'}>
                                     <div style={{ position: 'absolute', top: 0, left: 0, width: '4px', height: '100%', background: '#10b981' }}></div>
@@ -130,7 +130,7 @@ export function HomeStudentOverview() {
                             No other upcoming events.
                         </div>
                     ) : (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
+                        <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
                             {upcomingEvents.map(event => (
                                 <div key={event.id} onClick={() => router.push(`/tickets/${event.id}`)} style={{ padding: '20px', background: 'var(--bg-card)', borderRadius: '20px', border: '1px solid var(--border)', cursor: 'pointer', transition: 'background 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = 'rgba(var(--fg-rgb),0.03)'} onMouseLeave={e => e.currentTarget.style.background = 'var(--bg-card)'}>
                                     <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '16px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{event.title}</h3>

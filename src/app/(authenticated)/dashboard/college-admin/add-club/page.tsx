@@ -72,7 +72,7 @@ export default function AddClubPage() {
             <div style={{ maxWidth: '700px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
 
                 <div style={{ background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.05)', borderRadius: '24px', padding: '40px' }}>
-                    <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '10px' }}>Add New Club</h1>
+                    <h1 className="mobile-text-md" style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '10px' }}>Add New Club</h1>
                     <p style={{ opacity: 0.6, marginBottom: '40px' }}>Create a club entity and assign a Club Admin to manage it.</p>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>

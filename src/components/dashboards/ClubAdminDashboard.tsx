@@ -129,10 +129,10 @@ export function ClubAdminDashboard({ userRole: initialUserRole = 'club_admin' }:
 
     return (
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
-            <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
+            <main className="mobile-padding" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px', paddingBottom: '80px' }}>
                 {/* Greeting & Club Info */}
                 <div style={{ marginBottom: '40px' }}>
-                    <h1 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '10px' }}>Club Admin Dashboard</h1>
+                    <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '10px' }}>Club Admin Dashboard</h1>
                     {club ? (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                             {club.logoURL && <img src={club.logoURL} style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover' }} />}
@@ -235,7 +235,7 @@ export function ClubAdminDashboard({ userRole: initialUserRole = 'club_admin' }:
                 {club && !isPendingApproval && (
                     <>
                         {/* Stats Row */}
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px', marginBottom: '48px' }}>
+                        <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px', marginBottom: '48px' }}>
                             <div style={{ padding: '32px 24px', background: 'linear-gradient(145deg, rgba(var(--fg-rgb),0.05), rgba(var(--fg-rgb),0.01))', borderRadius: '24px', border: '1px solid rgba(var(--fg-rgb),0.08)', boxShadow: '0 10px 30px rgba(0,0,0,0.2)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                                 <div style={{ fontSize: '0.85rem', textTransform: 'uppercase', color: 'var(--fg-muted)', fontWeight: '800', letterSpacing: '1px' }}>Events Hosted</div>
                                 <div style={{ fontSize: '3.5rem', fontWeight: '900', color: 'var(--fg)', marginTop: '12px', textShadow: '0 4px 12px rgba(var(--fg-rgb),0.1)' }}>{events.length}</div>
@@ -292,7 +292,7 @@ export function ClubAdminDashboard({ userRole: initialUserRole = 'club_admin' }:
                                     {showEnded ? 'No completed events yet.' : 'No active events found. Start by creating one!'}
                                 </div>
                             ) : (
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '32px' }}>
+                                <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '32px' }}>
                                     {displayedEvents.map((event) => {
                                         const imageSrc = event.posterURL || getRandomImage(event.id);
 

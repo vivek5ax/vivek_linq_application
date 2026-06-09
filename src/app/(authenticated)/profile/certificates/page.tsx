@@ -91,16 +91,16 @@ export default function MyCertificates() {
         <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)' }}>
             <Navbar />
             <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', paddingTop: '140px', paddingBottom: '80px' }}>
-                <h1 style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '30px' }}>My Certificates 🏆</h1>
+                <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '30px' }}>My Certificates 🏆</h1>
 
                 {loading ? (
                     <div>Loading...</div>
                 ) : certificates.length === 0 ? (
-                    <div style={{ padding: '40px', background: 'rgba(var(--fg-rgb),0.05)', borderRadius: '20px', textAlign: 'center' }}>
+                    <div className="mobile-padding" style={{ padding: '40px', background: 'rgba(var(--fg-rgb),0.05)', borderRadius: '20px', textAlign: 'center' }}>
                         <p style={{ opacity: 0.6 }}>You haven't earned any certificates yet. Attend events to earn them!</p>
                     </div>
                 ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+                    <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
                         {certificates.map(cert => (
                             <div key={cert.certificateId} style={{ background: 'var(--fg)', color: '#000', padding: '24px', borderRadius: '16px', position: 'relative', overflow: 'hidden' }}>
                                 <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '6px', background: '#3b82f6' }}></div>

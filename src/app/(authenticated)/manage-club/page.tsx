@@ -98,13 +98,13 @@ export default function ManageClubPage() {
     if (loading && !isNew) return <div>Loading...</div>;
 
     return (
-        <div style={{ minHeight: '100vh', background: 'var(--background)', color: 'var(--fg)', paddingBottom: '80px' }}>
+        <div className="club-manage-page" style={{ minHeight: '100vh', background: 'var(--background)', color: 'var(--fg)', paddingBottom: '80px' }}>
             <Navbar />
-            <div style={{ display: 'flex', justifyContent: 'center', padding: '32px 16px', marginTop: '32px' }}>
-                <div className="glass-panel" style={{ padding: '48px', width: '100%', maxWidth: '800px', borderRadius: '24px', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', padding: '32px 16px', marginTop: '32px' }} className="mobile-padding">
+            <div className="glass-panel mobile-compact-card club-manage-shell" style={{ padding: '48px', width: '100%', maxWidth: '800px', borderRadius: '24px', position: 'relative', overflow: 'hidden' }}>
 
                     <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-                        <h1 style={{ fontSize: '2.5rem', fontWeight: '900', marginBottom: '12px', background: 'linear-gradient(135deg, #60a5fa, #c084fc, #f472b6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+                        <h1 className="mobile-text-md" style={{ fontSize: '2.5rem', fontWeight: '900', marginBottom: '12px', background: 'linear-gradient(135deg, #60a5fa, #c084fc, #f472b6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                             {isNew ? 'Register Your Club' : 'Manage Your Club'}
                         </h1>
                         <p style={{ color: '#9ca3af', fontSize: '1rem', maxWidth: '600px', margin: '0 auto' }}>
@@ -114,11 +114,11 @@ export default function ManageClubPage() {
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                         {/* Core Details */}
-                        <div style={{ padding: '24px', borderRadius: '16px', background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                        <div className="mobile-compact-card" style={{ padding: '24px', borderRadius: '16px', background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
                             <h2 style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--fg)', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <span style={{ color: '#60a5fa' }}>📝</span> Club Information
                             </h2>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px' }}>
+                            <div className="club-info-grid mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px' }}>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.75rem', fontWeight: 'bold', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Club Name</label>
                                     <input
@@ -171,8 +171,8 @@ export default function ManageClubPage() {
                         </div>
 
                         {/* Club Members Section */}
-                        <div style={{ padding: '24px', borderRadius: '16px', background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
+                        <div className="mobile-compact-card" style={{ padding: '24px', borderRadius: '16px', background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.05)' }}>
+                            <div className="club-members-toolbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
                                 <div>
                                     <h2 style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--fg)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                         <span style={{ color: '#c084fc' }}>👥</span> Core Team Members
@@ -189,7 +189,7 @@ export default function ManageClubPage() {
                                 )}
                             </div>
 
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                            <div className="club-members-list" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                                 {members.length === 0 ? (
                                     <div style={{ textAlign: 'center', padding: '40px', border: '1px dashed rgba(var(--fg-rgb),0.1)', borderRadius: '12px', background: 'rgba(var(--fg-rgb),0.01)' }}>
                                         <span style={{ fontSize: '2.5rem', opacity: 0.5, display: 'block', marginBottom: '12px' }}>👻</span>
@@ -197,7 +197,7 @@ export default function ManageClubPage() {
                                     </div>
                                 ) : (
                                     members.map((m, index) => (
-                                        <div key={index} style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px', background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.08)', borderRadius: '16px', position: 'relative' }}>
+                                        <div key={index} className="mobile-compact-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px', background: 'rgba(var(--fg-rgb),0.02)', border: '1px solid rgba(var(--fg-rgb),0.08)', borderRadius: '16px', position: 'relative' }}>
                                             {/* Header & Status */}
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid rgba(var(--fg-rgb),0.05)', paddingBottom: '16px' }}>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -275,7 +275,7 @@ export default function ManageClubPage() {
                                                 )}
                                             </div>
 
-                                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+                                            <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                                                 <div>
                                                     <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.7rem', fontWeight: 'bold', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Email Address</label>
                                                     <input

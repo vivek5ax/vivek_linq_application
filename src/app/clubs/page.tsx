@@ -44,7 +44,7 @@ export default function ClubsPage() {
 
       {/* Bento Grid Features */}
       <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px 120px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '24px', marginBottom: '24px' }}>
+        <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '24px', marginBottom: '24px' }}>
           
           <div className="bento-card" style={{ background: 'linear-gradient(145deg, rgba(30,41,59,0.5), rgba(15,23,42,0.8))' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
@@ -78,7 +78,7 @@ export default function ClubsPage() {
 
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+        <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
           
           <div className="bento-card">
             <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '16px' }}>Event Creation</h2>

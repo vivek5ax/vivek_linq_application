@@ -73,7 +73,7 @@ export default function CollegeAdminApprovalsPage() {
                     <div style={{ display: 'grid', gap: '18px' }}>
                         {items.map(({ club, adminUser }) => (
                             <Link key={club.id} href={`/dashboard/college-admin/approvals/${club.id}`} style={{ display: 'block', padding: '24px', borderRadius: '20px', background: 'rgba(var(--fg-rgb),0.04)', border: '1px solid rgba(var(--fg-rgb),0.08)' }}>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '18px', alignItems: 'stretch' }}>
+                                <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '18px', alignItems: 'stretch' }}>
                                     <div style={{ borderRadius: '18px', background: 'linear-gradient(135deg, rgba(59,130,246,0.12), rgba(var(--fg-rgb),0.03))', border: '1px solid rgba(var(--fg-rgb),0.08)', padding: '18px' }}>
                                         <div style={{ fontSize: '0.8rem', color: '#f59e0b', textTransform: 'uppercase', fontWeight: 700, marginBottom: '8px' }}>Pending</div>
                                         <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '8px' }}>{club.name}</h2>

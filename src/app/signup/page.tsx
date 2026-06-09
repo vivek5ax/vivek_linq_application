@@ -120,7 +120,7 @@ export default function SignupPage() {
             // Update auth profile name
             await updateProfile(user, { displayName: `${formData.firstName} ${formData.lastName}` });
             await createProfile(user);
-            
+
             if (role === 'club_member') {
                 const { getDashboardRoute } = await import('@/lib/auth-utils');
                 router.push(getDashboardRoute(role));
@@ -155,7 +155,7 @@ export default function SignupPage() {
             const user = await signInWithGoogle();
             if (user) {
                 await createProfile(user);
-                
+
                 if (role === 'club_member') {
                     const { getDashboardRoute } = await import('@/lib/auth-utils');
                     router.push(getDashboardRoute(role));
@@ -178,11 +178,11 @@ export default function SignupPage() {
                 filter: 'blur(100px)', borderRadius: '50%', zIndex: -1
             }} />
 
-            <div className="glass-panel auth-card" style={{ maxWidth: '480px' }}>
+            <div className="glass-panel auth-card mobile-padding" style={{ maxWidth: '480px' }}>
                 <h1 style={{ fontSize: '1.8rem', marginBottom: '1.5rem' }}>Create Account</h1>
 
                 {/* Role Toggles */}
-                <div style={{ display: 'flex', background: 'var(--input-bg)', padding: '4px', borderRadius: '12px', marginBottom: '1.5rem' }}>
+                <div className="mobile-scroll-x" style={{ display: 'flex', background: 'var(--input-bg)', padding: '4px', borderRadius: '12px', marginBottom: '1.5rem' }}>
                     {(['student', 'club_admin', 'club_member', 'college_admin'] as Role[]).map((r) => (
                         <button
                             key={r}
@@ -207,8 +207,8 @@ export default function SignupPage() {
 
                 {error && <div style={{ color: '#f87171', fontSize: '0.9rem', marginBottom: '1rem', background: 'rgba(248,113,113,0.1)', padding: '0.5rem', borderRadius: '8px' }}>{error}</div>}
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', textAlign: 'left' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+                <div className="signup-form-stack" style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', textAlign: 'left' }}>
+                    <div className="signup-name-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
                         <input name="firstName" placeholder="First Name" className="input-fld" onChange={handleInputChange} />
                         <input name="lastName" placeholder="Last Name" className="input-fld" onChange={handleInputChange} />
                     </div>
@@ -220,7 +220,7 @@ export default function SignupPage() {
 
                     {/* Role Specific Fields */}
                     {role === 'student' && (
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+                        <div className="signup-student-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
                             <input name="rollNumber" placeholder="Roll Number (Required)" className="input-fld" style={{ borderColor: !formData.rollNumber ? 'rgba(var(--fg-rgb),0.1)' : 'var(--glass-border)' }} onChange={handleInputChange} />
                             <input name="branch" placeholder="Branch (e.g. CSE) (Required)" className="input-fld" style={{ borderColor: !formData.branch ? 'rgba(var(--fg-rgb),0.1)' : 'var(--glass-border)' }} onChange={handleInputChange} />
                         </div>
@@ -244,14 +244,14 @@ export default function SignupPage() {
                 {/* Separator */}
                 <div style={{ position: 'relative', margin: '1.5rem 0', opacity: 0.5 }}>
                     <hr style={{ borderColor: 'var(--glass-border)' }} />
-                    <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', background: '#18181b', padding: '0 10px', fontSize: '0.8rem' }}>OR</span>
+                    <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', background: 'var(--bg-card)', padding: '0 10px', fontSize: '0.8rem' }}>OR</span>
                 </div>
 
                 {/* Secondary Google Option */}
                 <button
                     onClick={handleGoogleSignup}
                     className="btn"
-                    style={{ width: '100%', background: 'rgba(var(--fg-rgb),0.05)', border: '1px solid var(--glass-border)', color: 'white', gap: '0.8rem' }}
+                    style={{ width: '100%', background: 'rgba(var(--fg-rgb),0.05)', border: '1px solid var(--glass-border)', color: 'var(--fg)', gap: '0.8rem' }}
                 >
                     <svg width="18" height="18" viewBox="0 0 24 24" style={{ opacity: 0.8 }}>
                         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />

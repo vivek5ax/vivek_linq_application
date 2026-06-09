@@ -105,7 +105,7 @@ function OnboardingContent() {
 
             if (needsCoreInfo) {
                 if (!role || !institution) return;
-                
+
                 if (role === 'club_admin' && user.email) {
                     const { linkClubAdmin } = await import('@/lib/auth-utils');
                     await linkClubAdmin(user.uid, user.email);
@@ -127,10 +127,10 @@ function OnboardingContent() {
                     };
                     await setDoc(userRef, newProfile);
                 } else {
-                    await updateDoc(userRef, { 
-                        role: role, 
-                        homeCollegeId: institution, 
-                        ...updateData 
+                    await updateDoc(userRef, {
+                        role: role,
+                        homeCollegeId: institution,
+                        ...updateData
                     });
                 }
             } else {
@@ -149,8 +149,8 @@ function OnboardingContent() {
     if (!user) return null;
 
     return (
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
-            <div className="glass-panel" style={{ width: '100%', maxWidth: '700px', padding: '3rem', position: 'relative' }}>
+        <div className="onboarding-page" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}>
+            <div className="glass-panel mobile-padding onboarding-card" style={{ width: '100%', maxWidth: '700px', padding: '3rem', position: 'relative' }}>
 
                 <h1 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
                     {needsCoreInfo ? "Complete Your Profile" : "Personalize Your Feed"}
@@ -164,7 +164,7 @@ function OnboardingContent() {
                         <h3 style={{ marginBottom: '1rem' }}>Core Details</h3>
                         <div style={{ marginBottom: '1.5rem' }}>
                             <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Role</label>
-                            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <div className="onboarding-role-grid" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                                 {(['student', 'club_admin', 'college_admin', 'club_member'] as Role[]).map((r) => (
                                     <button key={r} onClick={() => setRole(r)} style={{ padding: '0.5rem 1rem', borderRadius: '8px', border: role === r ? '1px solid var(--primary)' : '1px solid var(--glass-border)', background: role === r ? 'rgba(59,130,246,0.2)' : 'transparent', color: 'white' }}>
                                         {r.replace('_', ' ')}
@@ -183,7 +183,7 @@ function OnboardingContent() {
                         <p style={{ opacity: 0.7, marginBottom: '1rem', fontSize: '0.9rem' }}>
                             These details were captured during account creation.
                         </p>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+                        <div className="onboarding-core-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
                             <input value={role ? role.replace('_', ' ') : ''} className="input-fld" readOnly style={{ opacity: 0.9 }} />
                             <input value={institution} className="input-fld" readOnly style={{ opacity: 0.9 }} />
                         </div>

@@ -101,7 +101,7 @@ export default function ClubApprovalDetailPage() {
                     <p style={{ opacity: 0.65 }}>Review the club details and approve the assigned club admin when ready.</p>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 0.9fr', gap: '24px', alignItems: 'start' }}>
+                <div className="mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: '1.5fr 0.9fr', gap: '24px', alignItems: 'start' }}>
                     <section style={{ background: 'rgba(var(--fg-rgb),0.04)', border: '1px solid rgba(var(--fg-rgb),0.08)', borderRadius: '24px', padding: '28px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
                             <div style={{ width: '72px', height: '72px', borderRadius: '20px', background: 'rgba(59,130,246,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>

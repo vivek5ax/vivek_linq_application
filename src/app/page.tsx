@@ -36,7 +36,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)', position: 'relative', overflowX: 'hidden' }}>
+    <div className="home-page" style={{ minHeight: '100vh', backgroundColor: 'var(--bg)', color: 'var(--fg)', fontFamily: 'var(--font-inter)', position: 'relative', overflowX: 'hidden' }}>
       <Navbar />
 
       {/* Floating Animations CSS */}
@@ -92,21 +92,21 @@ export default function Home() {
       `}</style>
 
       {/* Hero Section */}
-      <section style={{ position: 'relative', zIndex: 10, paddingTop: '180px', paddingBottom: '100px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', position: 'relative' }}>
+      <section className="home-hero" style={{ position: 'relative', zIndex: 10, paddingTop: '180px', paddingBottom: '100px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div className="home-hero-inner" style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px', position: 'relative' }}>
           
           {/* Floating Image: Students at Event */}
-          <div style={{ position: 'absolute', top: '-60px', left: '-80px', animation: 'float-slow 6s ease-in-out infinite' }}>
+          <div className="hide-on-mobile" style={{ position: 'absolute', top: '-60px', left: '-80px', animation: 'float-slow 6s ease-in-out infinite' }}>
             <div style={{ width: '140px', height: '140px', background: 'url("https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&q=80") center/cover', borderRadius: '24px', border: '4px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(109,40,217,0.4)' }} />
           </div>
           
           {/* Floating Image: College Admin */}
-          <div style={{ position: 'absolute', top: '100px', right: '-60px', animation: 'float-medium 5s ease-in-out infinite 1s' }}>
+          <div className="hide-on-mobile" style={{ position: 'absolute', top: '100px', right: '-60px', animation: 'float-medium 5s ease-in-out infinite 1s' }}>
              <div style={{ width: '160px', height: '100px', background: 'url("https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=300&q=80") center/cover', borderRadius: '16px', border: '4px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(6,182,212,0.3)' }} />
           </div>
 
           {/* Floating Image: Technical Seminar */}
-          <div style={{ position: 'absolute', bottom: '-80px', left: '10%', animation: 'float-fast 7s ease-in-out infinite 0.5s' }}>
+          <div className="hide-on-mobile" style={{ position: 'absolute', bottom: '-80px', left: '10%', animation: 'float-fast 7s ease-in-out infinite 0.5s' }}>
             <div style={{ width: '100px', height: '150px', background: 'url("https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=300&q=80") center/cover', borderRadius: '20px', border: '4px solid rgba(var(--fg-rgb),0.1)', boxShadow: '0 20px 40px rgba(225,29,72,0.3)' }} />
           </div>
 
@@ -118,7 +118,7 @@ export default function Home() {
             Designed for <strong>College Admins</strong> to govern, <strong>Club Admins</strong> to create, and <strong>Students</strong> to discover. Stop juggling spreadsheets and group chats.
           </p>
 
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', position: 'relative', zIndex: 10 }}>
+          <div className="home-hero-actions" style={{ display: 'flex', gap: '16px', justifyContent: 'center', position: 'relative', zIndex: 10 }}>
             <Link href={user ? "/home" : "/signup"} style={{ 
                 padding: '14px 32px', 
                 borderRadius: '99px', 
@@ -161,10 +161,10 @@ export default function Home() {
       </section>
 
       {/* Bento Grid Features */}
-      <section id="features" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 120px' }}>
+      <section id="features" className="home-features" style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 24px 120px' }}>
         
         {/* Row 1: The Three Roles */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '24px', marginTop: '60px' }}>
+        <div className="home-role-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', marginBottom: '24px', marginTop: '60px' }}>
           
           <div className="glass-card">
             <div className="icon-badge">🏛️</div>
@@ -187,7 +187,7 @@ export default function Home() {
         </div>
 
         {/* Row 2: Instant QR Ticketing */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '24px', marginBottom: '24px' }}>
+        <div className="home-qr-grid mobile-grid-1" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '24px', marginBottom: '24px' }}>
           
           <div className="glass-card" style={{ padding: '40px' }}>
              <h2 style={{ fontSize: '2rem', marginBottom: '12px', fontWeight: 900 }}>Blazing Fast QR Entry</h2>
@@ -216,7 +216,7 @@ export default function Home() {
         </div>
 
         {/* Row 3: Real-time Communication */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '24px' }}>
+        <div className="home-communication-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '24px' }}>
           
           <div className="glass-card" style={{ padding: '0', display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: '300px' }}>
             <div style={{ padding: '24px', background: 'rgba(var(--fg-rgb),0.02)', borderBottom: '1px solid var(--border)', fontWeight: 'bold' }}>📢 Event Updates</div>
