@@ -1,0 +1,206 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Check if user is the specific user
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isPlatformAdmin() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'platform_admin';
+    }
+
+    // Check if user is admin of the club (stored in adminIds array on the club document)
+    function isClubAdmin(clubId) {
+       return isAuthenticated() && 
+         request.auth.uid in get(/databases/$(database)/documents/clubs/$(clubId)).data.adminIds;
+    }
+
+    // --- Users Collection ---
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      // Allow users to update their own profile, or college admins to approve club admins
+      allow create: if isUser(userId) || isPlatformAdmin();
+      allow delete: if isUser(userId) || isPlatformAdmin() || (
+          isAuthenticated() &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'club_admin' &&
+          get(/databases/$(database)/documents/users/$(userId)).data.clubId == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.clubId
+      );
+      allow update: if isUser(userId) || isPlatformAdmin() || (
+          isAuthenticated() &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'college_admin' &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'clubId', 'clubName', 'onboardingCompleted']) &&
+          get(/databases/$(database)/documents/clubs/$(request.resource.data.clubId)).data.createdBy == request.auth.uid
+      ) || (
+          isAuthenticated() &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['club_admin', 'college_admin', 'club_member'] &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['registeredEvents'])
+      );
+      
+      // Certificates Subcollection (nested in users)
+      match /certificates/{certId} {
+        allow read: if isAuthenticated();
+        // Allow club admins or platform admins to issue certificates (simplified)
+        allow write: if isAuthenticated(); 
+      }
+      
+      // User Registrations Subcollection (nested in users for quick profile access)
+      match /registrations/{regId} {
+          allow read: if isAuthenticated();
+          allow write: if isUser(userId) || isPlatformAdmin();
+      }
+    }
+
+    // --- Colleges Collection ---
+    match /colleges/{collegeId} {
+      allow read: if true;
+      allow create: if isAuthenticated(); // Allow new admins to register their college
+      allow update, delete: if isPlatformAdmin();
+    }
+
+    // --- Clubs Collection (Root Level) ---
+    match /clubs/{clubId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'college_admin';
+         allow update: if isClubAdmin(clubId) || isPlatformAdmin() || (
+            isAuthenticated() &&
+            get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'college_admin' &&
+            resource.data.createdBy == request.auth.uid
+         ) || (
+            isAuthenticated() &&
+            request.auth.token.email == resource.data.adminEmail &&
+            resource.data.approvalStatus == 'PENDING' &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pendingAdminUid', 'pendingAdminName', 'pendingAdminEmail'])
+         ) || (
+            isAuthenticated() &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+         );
+      allow delete: if isPlatformAdmin();
+
+      // Members Subcollection
+      match /members/{memberId} {
+          allow read: if true; // Public can see members? Or maybe just internal. Let's say true for now.
+               allow write: if isClubAdmin(clubId) || isPlatformAdmin() || (
+                  isAuthenticated() &&
+                  get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'college_admin' &&
+                  get(/databases/$(database)/documents/clubs/$(clubId)).data.createdBy == request.auth.uid
+               );
+      }
+
+      // Whitelist Subcollection (Added for Role Based Access)
+      match /whitelisted_emails/{emailId} {
+          allow read: if true; // Signup page needs to check this
+               allow write: if isClubAdmin(clubId) || isPlatformAdmin() || (
+                  isAuthenticated() &&
+                  get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'college_admin' &&
+                  get(/databases/$(database)/documents/clubs/$(clubId)).data.createdBy == request.auth.uid
+               );
+      }
+    }
+
+    // --- Events Collection (Root Level) ---
+    match /events/{eventId} {
+      function isEventAdmin(eventDataObj) {
+         return isPlatformAdmin() || 
+                request.auth.uid in get(/databases/$(database)/documents/clubs/$(eventDataObj.clubId)).data.adminIds ||
+                request.auth.uid == eventDataObj.createdBy ||
+                (
+                   get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'club_member' &&
+                   get(/databases/$(database)/documents/users/$(request.auth.uid)).data.clubId == eventDataObj.clubId
+                );
+      }
+
+      allow read: if true;
+      allow create: if isAuthenticated() && isEventAdmin(request.resource.data);
+      
+      allow update: if isAuthenticated() && (
+         // Allow students to increment registrationCount
+         (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['registrationCount'])) ||
+         isEventAdmin(resource.data)
+      );
+      
+      allow delete: if isAuthenticated() && isEventAdmin(resource.data);
+
+      // --- Registrations Subcollection (nested in events) ---
+      match /registrations/{regId} {
+         allow read: if isAuthenticated();
+         // Create: Users registering themselves
+         allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+         // Update: User or Admins
+         allow update: if isAuthenticated() && (
+             (request.auth.uid == resource.data.userId && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['attended', 'attendedAt'])) ||
+             isEventAdmin(get(/databases/$(database)/documents/events/$(eventId)).data)
+         );
+      }
+
+      // --- Feedback Subcollection (nested in events) ---
+      match /feedback/{feedbackId} {
+         // Read: User can read their own, Admins can read all
+         allow read: if isAuthenticated() && (
+            request.auth.uid == feedbackId || isEventAdmin(get(/databases/$(database)/documents/events/$(eventId)).data)
+         );
+
+         // Write: User can write only their own feedback (feedbackId must match their UID)
+         // Note: Code uses userId as document ID for feedback
+         allow write: if isAuthenticated() && request.auth.uid == feedbackId;
+      }
+
+      // --- Announcements Subcollection ---
+      match /announcements/{annId} {
+         allow read: if true;
+         allow create: if isAuthenticated() && (
+            isPlatformAdmin() || 
+            isClubAdmin(get(/databases/$(database)/documents/events/$(eventId)).data.clubId) ||
+            (
+               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'club_member' &&
+               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.clubId == get(/databases/$(database)/documents/events/$(eventId)).data.clubId
+            )
+         );
+         allow update, delete: if isAuthenticated() && (
+            isPlatformAdmin() ||
+            isClubAdmin(get(/databases/$(database)/documents/events/$(eventId)).data.clubId) ||
+            (resource.data.authorId == request.auth.uid) ||
+            (!('authorId' in resource.data) && resource.data.authorName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.displayName)
+         );
+      }
+
+      // --- Updates Subcollection ---
+      match /updates/{updateId} {
+         allow read: if isAuthenticated();
+         allow write: if isAuthenticated() && (
+             isEventAdmin(get(/databases/$(database)/documents/events/$(eventId)).data) ||
+             exists(/databases/$(database)/documents/events/$(eventId)/registrations/$(request.auth.uid))
+         );
+      }
+
+      // --- Teams Subcollection ---
+      match /teams/{teamId} {
+         allow read: if isAuthenticated();
+         // Basic security: allow authenticated users to interact with teams
+         allow write: if isAuthenticated();
+      }
+
+      // --- Team Requests Subcollection ---
+      match /teamRequests/{requestId} {
+         allow read: if isAuthenticated();
+         // Basic security: allow authenticated users to interact with team requests
+         allow write: if isAuthenticated();
+      }
+    }
+    // --- Global Notifications Collection ---
+    match /notifications/{notifId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && (
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['college_admin', 'club_admin', 'club_member', 'platform_admin']
+      );
+    }
+  }
+}
