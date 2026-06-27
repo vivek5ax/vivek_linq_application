@@ -205,7 +205,7 @@ export default function Home() {
             <div style={{ position: 'relative', width: '200px', height: '200px', background: 'var(--fg)', borderRadius: '24px', padding: '20px', boxShadow: '0 20px 40px var(--input-bg)' }}>
                {/* Realistic QR Code */}
                <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <QRCode value="linq-event-ticket-sample" size={160} />
+                  <QRCode value="eventlynk-event-ticket-sample" size={160} />
                </div>
                
                {/* Scanning Laser Animation */}

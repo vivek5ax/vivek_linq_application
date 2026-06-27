@@ -19,7 +19,7 @@ const readOnboardingPrefill = (searchParams?: ReturnType<typeof useSearchParams>
 
     if (typeof window === 'undefined') return { role: queryRole, institution: queryInstitution, branch: '', rollNumber: '' };
     try {
-        const raw = window.sessionStorage.getItem('linq_onboarding_prefill');
+        const raw = window.sessionStorage.getItem('eventlynk_onboarding_prefill');
         if (!raw) return { role: queryRole, institution: queryInstitution, branch: '', rollNumber: '' };
         const parsed = JSON.parse(raw) as { role?: Role | null; institution?: string; branch?: string; rollNumber?: string };
         return {

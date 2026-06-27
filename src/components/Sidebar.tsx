@@ -120,7 +120,7 @@ export default function Sidebar() {
                 <div style={{ display: 'flex', alignItems: 'center', opacity: isExpanded ? 1 : 0, width: isExpanded ? 'auto' : 0, overflow: 'hidden', transition: 'opacity 0.2s' }}>
                     <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', marginRight: '16px' }}>
                         <span style={{ fontFamily: 'var(--font-outfit)', fontSize: '1.8rem', fontWeight: 'bold', background: 'linear-gradient(135deg, #60a5fa, #c084fc)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                            linq
+                            EventLynk
                         </span>
                     </Link>
 

@@ -45,7 +45,7 @@ const buildOnboardingUrl = (role?: string, institution?: string) => {
 const readPrefillFromSession = () => {
     if (typeof window === 'undefined') return { role: '', institution: '' };
     try {
-        const raw = window.sessionStorage.getItem('linq_onboarding_prefill');
+        const raw = window.sessionStorage.getItem('eventlynk_onboarding_prefill');
         if (!raw) return { role: '', institution: '' };
         const parsed = JSON.parse(raw) as { role?: string; institution?: string };
         return {

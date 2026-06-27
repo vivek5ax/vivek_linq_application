@@ -17,7 +17,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: 'linq | College-First Operating System',
+  title: 'EventLynk | College-First Operating System',
   description: 'Unified digital infrastructure for colleges, clubs, and events.',
 };
 

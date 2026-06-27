@@ -38,7 +38,7 @@ export default function Navbar() {
                 {/* Logo Area */}
                 <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none' }}>
                     <span style={{ fontFamily: 'var(--font-outfit)', fontSize: '1.6rem', fontWeight: 900, color: 'var(--fg)', letterSpacing: '-0.5px' }}>
-                        LINQ
+                        EventLynk
                     </span>
                 </Link>
 

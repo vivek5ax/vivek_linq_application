@@ -19,7 +19,7 @@ export default function AboutPage() {
           </h1>
           <p style={{ fontSize: '1.25rem', color: 'var(--fg-muted)', lineHeight: 1.6, marginBottom: '60px' }}>
             College administrators are drowning in paperwork. Student leaders are managing clubs on WhatsApp. Students are missing out on events because they simply didn't know they existed.<br/><br/>
-            LINQ exists to fix this fragmented ecosystem.
+            EventLynk exists to fix this fragmented ecosystem.
           </p>
         </div>
 
@@ -47,7 +47,7 @@ export default function AboutPage() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '40px', alignItems: 'center' }}>
                  <h2 style={{ fontSize: '2rem', fontWeight: 800, margin: 0, color: 'var(--fg)' }}>For Students</h2>
                  <p style={{ fontSize: '1.1rem', color: 'var(--fg-muted)', lineHeight: 1.6, margin: 0 }}>
-                    We provide a centralized discovery platform. Never miss an opportunity to learn, network, or just have fun. All your tickets and certificates live securely in your LINQ wallet.
+                    We provide a centralized discovery platform. Never miss an opportunity to learn, network, or just have fun. All your tickets and certificates live securely in your EventLynk wallet.
                  </p>
               </div>
 
@@ -58,7 +58,7 @@ export default function AboutPage() {
       <section style={{ padding: '80px 24px 120px', textAlign: 'center' }}>
          <h2 style={{ fontSize: '2.5rem', fontWeight: 900, marginBottom: '24px' }}>Ready to transform your campus?</h2>
          <Link href="/signup" style={{ display: 'inline-block', padding: '16px 40px', background: 'var(--primary)', color: 'var(--fg)', borderRadius: '30px', fontWeight: 'bold', fontSize: '1.1rem', transition: 'transform 0.2s, box-shadow 0.2s', boxShadow: '0 10px 30px rgba(109, 40, 217, 0.4)', textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-4px)'} onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
-            Get LINQ for your College
+            Get EventLynk for your College
          </Link>
       </section>
 

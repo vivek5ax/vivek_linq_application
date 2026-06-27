@@ -88,7 +88,7 @@ export default function SignupPage() {
     const saveOnboardingPrefill = () => {
         if (typeof window === 'undefined') return;
         window.sessionStorage.setItem(
-            'linq_onboarding_prefill',
+            'eventlynk_onboarding_prefill',
             JSON.stringify({
                 role,
                 institution: formData.institution,

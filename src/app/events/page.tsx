@@ -49,7 +49,7 @@ export default function EventsPage() {
             <span style={{ color: 'transparent', backgroundClip: 'text', backgroundImage: 'linear-gradient(135deg, #a78bfa, #38bdf8)' }}>Zero friction.</span>
           </h1>
           <p style={{ fontSize: '1.2rem', color: 'var(--fg-muted)', maxWidth: '600px', margin: '0 auto 40px', lineHeight: 1.6 }}>
-            From ticket sales to QR door entry and automatic certificates, LINQ handles the boring stuff so you can focus on the experience.
+            From ticket sales to QR door entry and automatic certificates, EventLynk handles the boring stuff so you can focus on the experience.
           </p>
         </div>
       </section>

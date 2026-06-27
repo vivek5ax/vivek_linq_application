@@ -39,7 +39,7 @@ export default function MobileHeader() {
         >
             <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
                 <span style={{ fontFamily: 'var(--font-outfit)', fontSize: '1.5rem', fontWeight: 'bold', background: 'linear-gradient(135deg, #60a5fa, #c084fc)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                    linq
+                    EventLynk
                 </span>
             </Link>
 

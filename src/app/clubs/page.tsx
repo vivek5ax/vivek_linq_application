@@ -37,7 +37,7 @@ export default function ClubsPage() {
             Empower your <span style={{ color: '#38bdf8' }}>Student Leaders.</span>
           </h1>
           <p style={{ fontSize: '1.2rem', color: 'var(--fg-muted)', maxWidth: '650px', margin: '0 auto 40px', lineHeight: 1.6 }}>
-            Give your club admins the tools they need to thrive. From managing members to broadcasting updates and analyzing engagement, LINQ is the ultimate club command center.
+            Give your club admins the tools they need to thrive. From managing members to broadcasting updates and analyzing engagement, EventLynk is the ultimate club command center.
           </p>
         </div>
       </section>
